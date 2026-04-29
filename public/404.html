@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script>
+    // GitHub Pages SPA trick:
+    // Сохраняем путь в sessionStorage и редиректим на index.html
+    var path = window.location.pathname;
+    var search = window.location.search;
+    var hash = window.location.hash;
+    sessionStorage.setItem('spa_redirect', path + search + hash);
+    window.location.replace(window.location.origin + window.location.pathname.split('/').slice(0, -path.split('/').length + 1).join('/') + '/');
+  </script>
+</head>
+<body></body>
+</html>
